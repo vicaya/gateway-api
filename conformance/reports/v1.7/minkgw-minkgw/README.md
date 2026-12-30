@@ -6,7 +6,7 @@
 
 | API channel  | Implementation version                                        | Mode    | Report                                                   |
 |--------------|---------------------------------------------------------------|---------|----------------------------------------------------------|
-| experimental | [0.8.3](https://github.com/minkgw/minkgw/releases/tag/v0.8.3) | default | [0.8.3 report](./experimental-0.8.3-default-report.yaml) |
+| experimental | [0.9.0](https://github.com/minkgw/minkgw/releases/tag/v0.9.0) | default | [0.9.0 report](./experimental-0.9.0-default-report.yaml) |
 
 ## Reproduce
 
@@ -17,14 +17,14 @@ Clone the repository at the release tag, which pins the conformance runner and G
 
 ```shell
 git clone https://github.com/minkgw/minkgw.git && cd minkgw
-git checkout v0.8.3
+git checkout v0.9.0
 make k3d-up gateway-api-crds
 ```
 
 Install the released chart:
 
 ```shell
-helm install minkgw oci://ghcr.io/minkgw/charts/minkgw --version 0.8.3 \
+helm install minkgw oci://ghcr.io/minkgw/charts/minkgw --version 0.9.0 \
   --namespace minkgw --create-namespace \
   --set dataplane.service.type=ClusterIP \
   --set dataplane.replicasPerGateway=1 \
@@ -35,7 +35,7 @@ Build the conformance runner and run all five profiles (HTTP, GRPC, TLS, TCP, UD
 
 ```shell
 make conformance-image
-make conformance-run CONFORMANCE_IMPL_VERSION=0.8.3
+make conformance-run CONFORMANCE_IMPL_VERSION=0.9.0
 ```
 
 The report is written to `tests/conformance/conformance-report.yaml`.
